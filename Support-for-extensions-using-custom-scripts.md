@@ -14,3 +14,14 @@ Requirements
 - Steps can run before/after systemd-firstboot
 - Dry-run functionality is still respected
 - ...?
+
+Ideas
+-----
+
+- Folder for module scripts: `/usr/share/jeos-firstboot`
+- Source all module files in alphabetical order
+- Use hooks for interfacing (`modulename_hookname`):
+  - `systemd_firstboot` to add arguments to systemd_firstboot (interfaced using a global variable?)
+  - `post` is run after interactive parts
+  - `cleanup` for cleaning up on exit
+- If a module does not define a hook, nothing bad shall happen
